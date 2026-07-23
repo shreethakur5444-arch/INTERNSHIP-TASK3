@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Task 3 - Advanced Styling and JavaScript: Responsive Design, Interactive Quiz, and API Fetch." />
+  <title>Task 3 - Advanced Styling & JavaScript</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Task 3</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#responsive-section">Responsive</a></li>
+      <li><a href="#quiz-section">Quiz</a></li>
+      <li><a href="#api-section">API Fetch</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger-btn" onclick="toggleNav()">&#9776;</button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <h1>Advanced Styling &amp; JavaScript</h1>
+    <p>Task 3 &mdash; Responsive Design &bull; Interactive Quiz &bull; API Data Fetch</p>
+  </header>
+
+  <!-- ============================================================
+       STEP 1: RESPONSIVE DESIGN WITH MEDIA QUERIES
+       ============================================================ -->
+  <section class="section" id="responsive-section">
+    <div class="container">
+      <h2 class="section-title">Step 1 &mdash; Responsive Design with Media Queries</h2>
+      <p class="section-desc">
+        This page adapts to mobile, tablet, and desktop using CSS media queries.
+        Resize your browser to see the layout change.
+      </p>
+
+      <!-- Screen size indicator -->
+      <div class="screen-indicator" id="screen-indicator">
+        📐 Current screen: <strong id="screen-label">Desktop</strong>
+      </div>
+
+      <!-- Demo: layout shifts at breakpoints -->
+      <h3 class="sub-title">Layout at Different Screen Sizes</h3>
+      <div class="responsive-demo-grid">
+        <div class="demo-box blue-box">
+          <span class="box-icon">🖥️</span>
+          <h4>Desktop</h4>
+          <p>3 columns side by side (min-width: 769px)</p>
+        </div>
+        <div class="demo-box green-box">
+          <span class="box-icon">📱</span>
+          <h4>Tablet</h4>
+          <p>2 columns (max-width: 768px)</p>
+        </div>
+        <div class="demo-box orange-box">
+          <span class="box-icon">📲</span>
+          <h4>Mobile</h4>
+          <p>1 column stacked (max-width: 480px)</p>
+        </div>
+      </div>
+
+      <!-- Demo: font size changes -->
+      <h3 class="sub-title" style="margin-top:36px;">Font Size Adjustment</h3>
+      <div class="font-demo-box">
+        <p class="responsive-text">This text changes size based on screen width.</p>
+        <p class="font-note">Desktop: 1.2rem &nbsp;|&nbsp; Tablet: 1rem &nbsp;|&nbsp; Mobile: 0.9rem</p>
+      </div>
+
+      <!-- Media query code reference -->
+      <div class="code-box">
+        <div class="code-header-bar">CSS Media Queries Used in This Page</div>
+        <pre>
+/* Tablet — 768px and below */
+@media (max-width: 768px) {
+  .responsive-demo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+}
+
+/* Mobile — 480px and below */
+@media (max-width: 480px) {
+  .responsive-demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .responsive-text { font-size: 0.9rem; }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STEP 2: INTERACTIVE QUIZ
+       ============================================================ -->
+  <section class="section section-gray" id="quiz-section">
+    <div class="container">
+      <h2 class="section-title">Step 2 &mdash; Interactive Quiz</h2>
+      <p class="section-desc">
+        Answer 5 multiple-choice questions about HTML, CSS &amp; JavaScript. Get your score at the end.
+      </p>
+
+      <div class="quiz-wrapper" id="quiz-wrapper">
+
+        <!-- Progress bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="question-counter">Question 1 of 5</span>
+          <span id="quiz-score-display">Score: 0</span>
+        </div>
+
+        <!-- Question area -->
+        <div class="quiz-question-box" id="quiz-box">
+          <p class="quiz-question" id="quiz-question">Loading question...</p>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Options injected by JS -->
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="quiz-nav">
+          <button class="btn-next" id="next-btn" onclick="nextQuestion()" style="display:none;">
+            Next Question &rarr;
+          </button>
+        </div>
+
+        <!-- Result screen (hidden by default) -->
+        <div class="quiz-result" id="quiz-result" style="display:none;">
+          <div class="result-icon" id="result-icon">🎉</div>
+          <h3 id="result-title">Quiz Complete!</h3>
+          <p id="result-text"></p>
+          <button class="btn-restart" onclick="restartQuiz()">Try Again</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STEP 3: FETCH DATA FROM PUBLIC API
+       ============================================================ -->
+  <section class="section" id="api-section">
+    <div class="container">
+      <h2 class="section-title">Step 3 &mdash; Fetch Data from a Public API</h2>
+      <p class="section-desc">
+        Fetching a random programming joke from the
+        <strong>JokeAPI</strong> (<code>v2.jokeapi.dev</code>) using
+        JavaScript's <code>fetch()</code> function.
+      </p>
+
+      <div class="api-wrapper">
+
+        <!-- Joke Card -->
+        <div class="joke-card" id="joke-card">
+          <div class="joke-icon">😄</div>
+          <p class="joke-text" id="joke-text">Click the button below to fetch a joke from the API!</p>
+          <p class="joke-delivery" id="joke-delivery" style="display:none;"></p>
+        </div>
+
+        <!-- API Status -->
+        <div class="api-status" id="api-status" style="display:none;">
+          <span id="status-text"></span>
+        </div>
+
+        <!-- Fetch Button -->
+        <div style="text-align:center; margin-top:18px;">
+          <button class="btn-fetch" id="fetch-btn" onclick="fetchJoke()">
+            🔄 Fetch a New Joke
+          </button>
+        </div>
+
+        <!-- How it works -->
+        <div class="how-it-works">
+          <strong>How it works:</strong>
+          <div class="code-box" style="margin-top:10px;">
+            <pre>
+fetch("https://v2.jokeapi.dev/joke/Programming")
+  .then(response => response.json())
+  .then(data => {
+    // display data on the page
+    document.getElementById("joke-text").textContent = data.setup;
+    document.getElementById("joke-delivery").textContent = data.delivery;
+  })
+  .catch(error => console.error("Error:", error));</pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Task 3 &mdash; Advanced Styling &amp; JavaScript | HTML &bull; CSS &bull; JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
